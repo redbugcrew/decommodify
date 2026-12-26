@@ -3,7 +3,7 @@ import { getApi } from "../../../api"
 import { Link, useNavigate, useSearchParams } from "react-router-dom"
 import AuthLayout from "../components/AuthLayout"
 import type { LoginFormData } from "../components/LoginForm"
-import { actionSuccess, type ActionPromiseResult } from "../../../components/ActionResult"
+import { actionSuccess, type ActionPromiseResult } from "../../../shared/actionResult"
 import LoginForm from "../components/LoginForm"
 import { Button, Group, Stack } from "@mantine/core"
 import { useUserPermissions } from "./auth_hooks"
@@ -35,7 +35,7 @@ export default function Login() {
     if (userPermissions?.first_use) {
       navigate("../signup")
     }
-  }, [userPermissions])
+  }, [userPermissions, navigate])
 
   return (
     <AuthLayout title="Welcome back!">

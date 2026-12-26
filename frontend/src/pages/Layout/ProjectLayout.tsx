@@ -1,16 +1,6 @@
 import { AppShell, Container } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
-import {
-  IconBrandGithub,
-  IconHome2,
-  IconSettings,
-  IconUsers,
-  IconUsersGroup,
-  IconCalendarMonth,
-  IconCalendar,
-  IconCalendarCog,
-  IconCirclesFilled,
-} from "@tabler/icons-react"
+import { IconBrandGithub, IconHome2, IconSettings, IconUser } from "@tabler/icons-react"
 import { Outlet } from "react-router-dom"
 import { NavLink } from "../../components"
 import { handleOwnedAppEvent, useAppSelector } from "../../store"
@@ -47,19 +37,7 @@ export default function ProjectLayout() {
       <AppShell.Navbar p={0}>
         <AppShell.Section className={classes.menu_section}>
           <NavLink label="Dashboard" href="dashboard" leftSection={<IconHome2 size={18} />} onClick={toggle} />
-          <NavLink label="People" href="people" leftSection={<IconUsers size={18} />} onClick={toggle} />
-          <NavLink label="Crews" href="crews" leftSection={<IconUsersGroup size={18} />} onClick={toggle} />
-          {project?.feature_events && <NavLink label="Events" href="events" leftSection={<IconCalendar size={18} />} onClick={toggle} />}
-        </AppShell.Section>
-        <AppShell.Section className={classes.settings_section}>
-          <h3 className={classes.section_title}>Settings</h3>
-          <NavLink label="Intervals" href="intervals" leftSection={<IconCalendarMonth size={18} />} onClick={toggle} />
-          {project?.feature_peer_roles && (
-            <NavLink label="Peer Roles" href="peer_roles" leftSection={<IconUsersGroup size={18} />} onClick={toggle} />
-          )}
-          {project?.feature_events && (
-            <NavLink label="Event Templates" href="events/event_templates" leftSection={<IconCalendarCog size={18} />} onClick={toggle} />
-          )}
+          {person_id && <NavLink label="Profile" href={`people/${person_id}/edit`} leftSection={<IconUser size={18} />} onClick={toggle} />}
         </AppShell.Section>
 
         <AppShell.Section className={classes.footer_section}>
@@ -75,13 +53,6 @@ export default function ProjectLayout() {
             label="Project settings"
             href="project_settings/edit"
             leftSection={<IconSettings size={18} />}
-            onClick={toggle}
-          />
-          <NavLink
-            c="dimmed"
-            label="Circles"
-            href="project_settings/circles"
-            leftSection={<IconCirclesFilled size={18} />}
             onClick={toggle}
           />
         </AppShell.Section>

@@ -4,7 +4,7 @@ import classes from "./ForgotPasswordForm.module.css"
 import { useForm } from "@mantine/form"
 import { Anchor } from "../../../../components"
 import { isValidEmail } from "../../../../utilities/validators"
-import { DisplayActionResult, useOnSubmitWithResult, type ActionPromiseResult } from "../../../../components/ActionResult"
+import { DisplayActionResult, useOnSubmitWithResult, type ActionPromiseResult } from "../../../../shared/actionResult"
 
 export interface ForgotPasswordFormData {
   email: string

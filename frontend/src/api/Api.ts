@@ -10,58 +10,10 @@
  * ---------------------------------------------------------------
  */
 
-export enum StartNextIntervalError {
-  CurrentIntervalNotFound = "CurrentIntervalNotFound",
-  NextIntervalNotFound = "NextIntervalNotFound",
-  CouldntSetUpInterval = "CouldntSetUpInterval",
-  InternalServerError = "InternalServerError",
-}
-
-export enum PeerRoleDistributionType {
-  RandomPairs = "RandomPairs",
-  RotatedPairs = "RotatedPairs",
-  StickyUnidirectional = "StickyUnidirectional",
-}
-
-export enum ParticipationIntention {
-  OptIn = "OptIn",
-  OptOut = "OptOut",
-}
-
-export enum OptOutType {
-  Hiatus = "Hiatus",
-  Exit = "Exit",
-}
-
-export enum InvolvementStatus {
-  Onboarding = "Onboarding",
-  Active = "Active",
-  OnHiatus = "OnHiatus",
-  Exiting = "Exiting",
-  Invited = "Invited",
-}
-
-export enum EventResponseExpectation {
-  Expected = "Expected",
-  Encouraged = "Encouraged",
-  Welcome = "Welcome",
-}
-
-export enum CrewStatus {
-  Archived = "Archived",
-  Available = "Available",
-}
-
 export enum CreateProjectError {
   SlugAlreadyTaken = "SlugAlreadyTaken",
   RecordAlreadyExists = "RecordAlreadyExists",
   DatabaseError = "DatabaseError",
-}
-
-export enum AttendanceIntention {
-  Going = "Going",
-  Uncertain = "Uncertain",
-  NotGoing = "NotGoing",
 }
 
 export type AppEvent =
@@ -69,218 +21,15 @@ export type AppEvent =
       MeEvent: MeEvent
     }
   | {
-      IntervalsEvent: IntervalsEvent
-    }
-  | {
-      CrewsEvent: CrewsEvent
-    }
-  | {
       ProjectEvent: ProjectEvent
     }
   | {
       PeopleEvent: PeopleEvent
     }
-  | {
-      EventTemplatesEvent: EventTemplatesEvent
-    }
-  | {
-      CalendarEventsEvent: CalendarEventsEvent
-    }
-  | {
-      CalendarEventAttendancesEvent: CalendarEventAttendancesEvent
-    }
-  | {
-      CirclesEvent: CirclesEvent
-    }
-
-export interface CalendarEvent {
-  attendances?: CalendarEventAttendance[] | null
-  description: string
-  end_at?: string | null
-  /** @format int64 */
-  event_template_id: number
-  /** @format int64 */
-  id: number
-  links?: Link[] | null
-  location: string
-  name: string
-  response_expectation: EventResponseExpectation
-  start_at: string
-  summary: string
-}
-
-export interface CalendarEventAttendance {
-  actual?: boolean | null
-  /** @format int64 */
-  calendar_event_id: number
-  /** @format int64 */
-  id: number
-  intention?: AttendanceIntention | null
-  /** @format int64 */
-  person_id: number
-}
-
-export type CalendarEventAttendancesEvent = {
-  CalendarEventAttendanceUpdated: CalendarEventAttendance
-}
-
-export type CalendarEventsEvent = {
-  CalendarEventUpdated: CalendarEvent
-}
-
-export interface CapacityPlanning {
-  capacity?: string | null
-  focus?: string | null
-  wellbeing?: string | null
-}
-
-export interface Circle {
-  /** @format int64 */
-  id: number
-  initial_involvement_status: InvolvementStatus
-  /** @format int64 */
-  inside_circle_id?: number | null
-  name: string
-  /** @format int64 */
-  project_id: number
-  slug: string
-}
-
-export interface CircleInvitation {
-  /** @format int64 */
-  circle_id: number
-  /** @format int64 */
-  circle_involvement_id?: number | null
-  created_at: string
-  expires_at: string
-  /** @format int64 */
-  id: number
-  invitation_token: string
-  invitee_email: string
-  message?: string | null
-  /** @format int64 */
-  person_id: number
-  sent_at?: string | null
-}
-
-export interface CircleInvitationDetails {
-  circle: Circle
-  invitation: CircleInvitation
-  project: Project
-}
-
-export interface CircleInvolvement {
-  capacity_planning?: CapacityPlanning | null
-  /** @format int64 */
-  capacity_planning_visibility_circle_id?: number | null
-  /** @format int64 */
-  capacity_score?: number | null
-  /** @format int64 */
-  circle_id: number
-  /** @format int64 */
-  id: number
-  /** @format int64 */
-  implicit_counter: number
-  intention_context?: string | null
-  /** @format int64 */
-  interval_number: number
-  opt_out_planned_return_date?: string | null
-  opt_out_type?: OptOutType | null
-  participation_intention?: ParticipationIntention | null
-  /** @format int64 */
-  person_id: number
-  /** @format int64 */
-  project_id: number
-  status: InvolvementStatus
-}
-
-export interface CircleInvolvementData {
-  /** @format int64 */
-  circle_id: number
-  circle_involvements: CircleInvolvement[]
-  /** @format int64 */
-  interval_number: number
-  /** @format int64 */
-  project_id: number
-}
-
-export type CirclesEvent = {
-  CircleUpdated: Circle
-}
-
-export interface CreateAttendanceRequest {
-  /** @format int64 */
-  calendar_event_id: number
-  intention?: AttendanceIntention | null
-}
-
-export interface CreateCrewData {
-  description?: string | null
-  links?: Link[] | null
-  name: string
-  /** @format int64 */
-  project_id: number
-  /** @format int64 */
-  start_interval_number: number
-}
 
 export interface Credentials {
   email: string
   password: string
-}
-
-export interface CrewInvolvement {
-  convenor: boolean
-  /** @format int64 */
-  crew_id: number
-  /** @format int64 */
-  id: number
-  /** @format int64 */
-  interval_number: number
-  /** @format int64 */
-  person_id: number
-  /** @format int64 */
-  project_id: number
-  volunteered_convenor: boolean
-}
-
-export interface CrewState {
-  /** @format int64 */
-  crew_id: number
-  /** @format int64 */
-  id: number
-  /** @format int64 */
-  interval_number: number
-  /** @format int64 */
-  project_id: number
-  state: CrewStatus
-}
-
-export interface CrewWithLinks {
-  description?: string | null
-  /** @format int64 */
-  id: number
-  links?: Link[] | null
-  name: string
-  /** @format int64 */
-  project_id: number
-}
-
-export type CrewsEvent = {
-  CrewUpdated: CrewWithLinks
-}
-
-export interface EventTemplate {
-  /** @format int64 */
-  id: number
-  links?: Link[] | null
-  name: string
-  response_expectation: EventResponseExpectation
-  summary: string
-}
-
-export type EventTemplatesEvent = {
-  EventTemplateUpdated: EventTemplate
 }
 
 export interface ForgotPasswordRequest {
@@ -288,53 +37,18 @@ export interface ForgotPasswordRequest {
 }
 
 export interface InitialData {
-  calendar_events: CalendarEvent[]
-  circles: Circle[]
-  crews: CrewWithLinks[]
-  current_interval_data?: IntervalData | null
-  event_templates: EventTemplate[]
-  intervals: Interval[]
-  peer_roles: PeerRole[]
   people: Person[]
   project: Project
 }
 
-export interface Interval {
-  end_date?: string | null
-  /** @format int64 */
-  number: number
-  /** @format int64 */
-  project_id: number
-  start_date: string
-}
-
-export interface IntervalData {
-  circle_involvements: CircleInvolvementData[]
-  crew_involvements: CrewInvolvement[]
-  crew_states: CrewState[]
-  interval: Interval
-  peer_enrollments: PeerEnrollment[]
-}
-
-export type IntervalsEvent =
-  | {
-      IntervalCreated: Interval
-    }
-  | {
-      IntervalStarted: Interval
-    }
-
 export interface InvitePersonRequest {
-  /** @format int64 */
-  circle_id: number
   email: string
   message?: string | null
   name: string
 }
 
 export interface InvitePersonResponse {
-  events: AppEvent[]
-  person: Person
+  invitation: ProjectInvitation
 }
 
 export interface Link {
@@ -349,69 +63,18 @@ export interface LoginResponse {
 }
 
 export type MeEvent = {
-  IntervalDataChanged: PersonIntervalData
+  PersonLoaded: MyInitialData
 }
 
 export interface MyInitialData {
-  calendar_token?: string | null
   /** @format int64 */
   person_id: number
-}
-
-export interface MyParticipationInput {
-  capacity?: string | null
-  /** @format int64 */
-  capacity_planning_visibility_circle_id?: number | null
-  /** @format int64 */
-  capacity_score?: number | null
-  /** @format int64 */
-  circle_id: number
-  crew_involvements?: CrewInvolvement[] | null
-  focus?: string | null
-  intention_context?: string | null
-  opt_out_planned_return_date?: string | null
-  opt_out_type?: OptOutType | null
-  participation_intention?: ParticipationIntention | null
-  /** @format int64 */
-  project_id: number
-  wellbeing?: string | null
 }
 
 export interface NewProjectData {
   name: string
   person_name: string
   slug: string
-}
-
-export interface PeerEnrollment {
-  /** @format int64 */
-  id: number
-  /** @format int64 */
-  interval_number: number
-  /** @format int64 */
-  peer_id: number
-  /** @format int64 */
-  peer_role_id: number
-  /** @format int64 */
-  person_id: number
-  /** @format int64 */
-  project_id: number
-}
-
-export interface PeerRole {
-  /** @format int64 */
-  circle_id: number
-  /** @format int64 */
-  constrained_by_id?: number | null
-  distribution_type: PeerRoleDistributionType
-  /** @format int64 */
-  id: number
-  /** @format int64 */
-  max_intervals?: number | null
-  name: string
-  /** @format int64 */
-  project_id: number
-  summary?: string | null
 }
 
 export type PeopleEvent = {
@@ -429,16 +92,8 @@ export interface Person {
   project_id: number
 }
 
-export interface PersonIntervalData {
-  data: IntervalData
-  /** @format int64 */
-  person_id: number
-}
-
 export interface Project {
   description?: string | null
-  feature_events: boolean
-  feature_peer_roles: boolean
   /** @format int64 */
   id: number
   links: Link[]
@@ -446,16 +101,28 @@ export interface Project {
   slug: string
 }
 
-export type ProjectEvent =
-  | {
-      ProjectUpdated: Project
-    }
-  | {
-      CircleInvolvementUpdated: CircleInvolvement
-    }
-  | {
-      CrewStateUpdated: CrewState
-    }
+export type ProjectEvent = {
+  ProjectUpdated: Project
+}
+
+export interface ProjectInvitation {
+  created_at: string
+  expires_at: string
+  /** @format int64 */
+  id: number
+  invitation_token: string
+  invitee_email: string
+  invitee_name: string
+  message?: string | null
+  /** @format int64 */
+  project_id: number
+  sent_at?: string | null
+}
+
+export interface ProjectInvitationDetails {
+  invitation: ProjectInvitation
+  project: Project
+}
 
 export interface ResetPasswordRequest {
   password: string
@@ -466,12 +133,6 @@ export interface SignUpRequest {
   email: string
   invite_token?: string | null
   password: string
-}
-
-export interface UpdateCrewStatusRequest {
-  /** @format int64 */
-  interval_number: number
-  new_status: CrewStatus
 }
 
 export interface UserPermissions {
@@ -615,8 +276,8 @@ export class HttpClient<SecurityDataType = unknown> {
 }
 
 /**
- * @title radicalise
- * @version 1.7.2
+ * @title decommodify
+ * @version 0.1.0
  * @license
  */
 export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDataType> {
@@ -728,14 +389,13 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
-     * @name RecomputeImplicitInvolvements
-     * @request POST:/api/dev/projects/{project_id}/recompute_implicit_involvements
+     * @name HealthCheck
+     * @request GET:/api/dev/health
      */
-    recomputeImplicitInvolvements: (projectId: number, params: RequestParams = {}) =>
-      this.request<any, any>({
-        path: `/api/dev/projects/${projectId}/recompute_implicit_involvements`,
-        method: "POST",
-        format: "json",
+    healthCheck: (params: RequestParams = {}) =>
+      this.request<string, any>({
+        path: `/api/dev/health`,
+        method: "GET",
         ...params,
       }),
 
@@ -765,196 +425,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         method: "POST",
         body: data,
         type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CreateCalendarEventAttendance
-     * @request POST:/api/projects/{project_id}/calendar_event_attendances
-     */
-    createCalendarEventAttendance: (projectId: number, data: CreateAttendanceRequest, params: RequestParams = {}) =>
-      this.request<AppEvent[], any>({
-        path: `/api/projects/${projectId}/calendar_event_attendances`,
-        method: "POST",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CreateCalendarEvent
-     * @request POST:/api/projects/{project_id}/calendar_events
-     */
-    createCalendarEvent: (projectId: number, data: CalendarEvent, params: RequestParams = {}) =>
-      this.request<AppEvent[], any>({
-        path: `/api/projects/${projectId}/calendar_events`,
-        method: "POST",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name UpdateCalendarEvent
-     * @request PUT:/api/projects/{project_id}/calendar_events/{event_id}
-     */
-    updateCalendarEvent: (projectId: number, eventId: number, data: CalendarEvent, params: RequestParams = {}) =>
-      this.request<AppEvent[], any>({
-        path: `/api/projects/${projectId}/calendar_events/${eventId}`,
-        method: "PUT",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CreateCircle
-     * @request POST:/api/projects/{project_id}/circles
-     */
-    createCircle: (projectId: number, data: Circle, params: RequestParams = {}) =>
-      this.request<AppEvent[], string>({
-        path: `/api/projects/${projectId}/circles`,
-        method: "POST",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name UpdateCircle
-     * @request PUT:/api/projects/{project_id}/circles/{circle_id}
-     */
-    updateCircle: (projectId: number, circleId: number, data: Circle, params: RequestParams = {}) =>
-      this.request<AppEvent[], string>({
-        path: `/api/projects/${projectId}/circles/${circleId}`,
-        method: "PUT",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CreateCrew
-     * @request POST:/api/projects/{project_id}/crews
-     */
-    createCrew: (projectId: number, data: CreateCrewData, params: RequestParams = {}) =>
-      this.request<AppEvent[], any>({
-        path: `/api/projects/${projectId}/crews`,
-        method: "POST",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name UpdateCrew
-     * @request PUT:/api/projects/{project_id}/crews/{crew_id}
-     */
-    updateCrew: (crewId: number, projectId: number, data: CrewWithLinks, params: RequestParams = {}) =>
-      this.request<AppEvent[], any>({
-        path: `/api/projects/${projectId}/crews/${crewId}`,
-        method: "PUT",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name UpdateCrewStatus
-     * @request PUT:/api/projects/{project_id}/crews/{crew_id}/status
-     */
-    updateCrewStatus: (crewId: number, projectId: number, data: UpdateCrewStatusRequest, params: RequestParams = {}) =>
-      this.request<any, any>({
-        path: `/api/projects/${projectId}/crews/${crewId}/status`,
-        method: "PUT",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CreateEventTemplate
-     * @request POST:/api/projects/{project_id}/event_templates
-     */
-    createEventTemplate: (projectId: number, data: EventTemplate, params: RequestParams = {}) =>
-      this.request<any, any>({
-        path: `/api/projects/${projectId}/event_templates`,
-        method: "POST",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name UpdateEventTemplate
-     * @request PUT:/api/projects/{project_id}/event_templates/{event_template_id}
-     */
-    updateEventTemplate: (projectId: number, eventTemplateId: number, data: EventTemplate, params: RequestParams = {}) =>
-      this.request<any, any>({
-        path: `/api/projects/${projectId}/event_templates/${eventTemplateId}`,
-        method: "PUT",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CreateInterval
-     * @request POST:/api/projects/{project_id}/intervals
-     */
-    createInterval: (projectId: number, data: Interval, params: RequestParams = {}) =>
-      this.request<AppEvent[], any>({
-        path: `/api/projects/${projectId}/intervals`,
-        method: "POST",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name StartNextInterval
-     * @request POST:/api/projects/{project_id}/intervals/start_next_interval
-     */
-    startNextInterval: (projectId: number, params: RequestParams = {}) =>
-      this.request<AppEvent[], StartNextIntervalError>({
-        path: `/api/projects/${projectId}/intervals/start_next_interval`,
-        method: "POST",
         format: "json",
         ...params,
       }),
@@ -1006,36 +476,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
-     * @name UpdateMyParticipation
-     * @request POST:/api/projects/{project_id}/my_person/interval/{interval_number}/my_participation
-     */
-    updateMyParticipation: (projectId: number, intervalNumber: number, data: MyParticipationInput, params: RequestParams = {}) =>
-      this.request<AppEvent[], any>({
-        path: `/api/projects/${projectId}/my_person/interval/${intervalNumber}/my_participation`,
-        method: "POST",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name MyParticipation
-     * @request GET:/api/projects/{project_id}/my_person/participation/interval/{interval_number}/circle/{circle_id}
-     */
-    myParticipation: (projectId: number, intervalNumber: number, circleId: number, params: RequestParams = {}) =>
-      this.request<CircleInvolvement | null, any>({
-        path: `/api/projects/${projectId}/my_person/participation/interval/${intervalNumber}/circle/${circleId}`,
-        method: "GET",
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
      * @name UpdateProject
      * @request PUT:/api/projects/{project_id}/my_project
      */
@@ -1045,20 +485,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         method: "PUT",
         body: data,
         type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name GetIntervalData
-     * @request GET:/api/projects/{project_id}/my_project/interval/{interval_number}/state
-     */
-    getIntervalData: (projectId: number, intervalNumber: number, params: RequestParams = {}) =>
-      this.request<IntervalData, any>({
-        path: `/api/projects/${projectId}/my_project/interval/${intervalNumber}/state`,
-        method: "GET",
         format: "json",
         ...params,
       }),
@@ -1096,6 +522,21 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @name HealthCheck2
+     * @request GET:/api/public/health
+     * @originalName healthCheck
+     * @duplicate
+     */
+    healthCheck2: (params: RequestParams = {}) =>
+      this.request<string, any>({
+        path: `/api/public/health`,
+        method: "GET",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
      * @name GetProjectBySlug
      * @request GET:/api/public/projects/by_slug/{project_slug}
      */
@@ -1114,23 +555,10 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @request GET:/api/public/projects/{project_slug}/invitation/{token}
      */
     getInvitation: (projectSlug: string, token: string, params: RequestParams = {}) =>
-      this.request<CircleInvitationDetails, string>({
+      this.request<ProjectInvitationDetails, string>({
         path: `/api/public/projects/${projectSlug}/invitation/${token}`,
         method: "GET",
         format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name GetCalendarIcs
-     * @request GET:/api/public/projects/{project_slug}/{calendar_token}/calendar.ics
-     */
-    getCalendarIcs: (projectSlug: string, calendarToken: string, params: RequestParams = {}) =>
-      this.request<string, any>({
-        path: `/api/public/projects/${projectSlug}/${calendarToken}/calendar.ics`,
-        method: "GET",
         ...params,
       }),
   }

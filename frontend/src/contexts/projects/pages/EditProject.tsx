@@ -4,7 +4,7 @@ import ProjectForm from "../components/ProjectForm"
 import type { Project } from "../../../api/Api"
 import { getApi } from "../../../api"
 import { useNavigate } from "react-router-dom"
-import type { ActionPromiseResult } from "../../../components/ActionResult"
+import { actionFailure, actionSuccess, type ActionPromiseResult } from "../../../shared/actionResult"
 
 export default function EditProject() {
   const project = useAppSelector((state) => state.project)
@@ -19,12 +19,15 @@ export default function EditProject() {
         if (response.status === 200) {
           handleAppEvents(response.data)
           navigate("../../dashboard")
+          return actionSuccess()
         } else {
           console.error("Failed to update project:", response)
+          return actionFailure("Failed to update project")
         }
       })
       .catch((error) => {
         console.error("Error updating project:", error)
+        return actionFailure(error)
       })
   }
 

@@ -1,7 +1,7 @@
 import { Button, PasswordInput, Stack, TextInput } from "@mantine/core"
 import { useForm } from "@mantine/form"
 import { isValidEmail } from "../../../utilities/validators"
-import { DisplayActionResult, useOnSubmitWithResult, type ActionPromiseResult } from "../../../components/ActionResult"
+import { DisplayActionResult, useOnSubmitWithResult, type ActionPromiseResult } from "../../../shared/actionResult"
 
 export interface LoginFormData {
   email: string

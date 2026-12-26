@@ -1,6 +1,6 @@
 import { Button, PasswordInput, Stack } from "@mantine/core"
 import { useForm } from "@mantine/form"
-import { DisplayActionResult, useOnSubmitWithResult, type ActionPromiseResult } from "../../../components/ActionResult"
+import { DisplayActionResult, useOnSubmitWithResult, type ActionPromiseResult } from "../../../shared/actionResult"
 
 export interface ResetPasswordFormData {
   password: string

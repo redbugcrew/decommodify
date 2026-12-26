@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
-import { Outlet, useParams } from "react-router-dom"
+import { Outlet } from "react-router-dom"
 import { loadInitialProjectData } from "../../../store"
-import { SelectedProjectContext, type SelectedProjectData } from "./LoadSelectedProject"
+import { SelectedProjectContext, type SelectedProjectData } from "../contexts"
 
 export default function LoadProjectState() {
   return (
@@ -24,20 +24,7 @@ function LoadProjectStateInner({ projectData }: LoadProjectStateInnerProps) {
     console.log("Loading project with slug:", projectData.project.slug)
 
     loadInitialProjectData(projectData.project.id).then(() => setLoading(false))
-  }, [projectData.project.slug, projectData.canAccess])
+  }, [projectData.project.slug, projectData.project.id, projectData.canAccess])
 
   return <div>{loading ? null : <Outlet />}</div>
-}
-
-export function currentProjectPath(path: string, projectSlug?: string) {
-  if (path.startsWith("/") && projectSlug) {
-    return `/project/${projectSlug}${path}`
-  } else {
-    return path
-  }
-}
-
-export function useCurrentProjectSlug(): string | undefined {
-  const { projectSlug } = useParams<"projectSlug">()
-  return projectSlug
 }

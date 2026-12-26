@@ -1,15 +1,14 @@
 import { Stack, Title } from "@mantine/core"
 import InvitePersonForm from "../../components/invitations/InvitePersonForm"
-import { handleAppEvents, useAppSelector } from "../../store"
+import { useAppSelector } from "../../store"
 import type { InvitePersonRequest } from "../../api/Api"
 import { getApi } from "../../api"
-import { actionFailure } from "../../components/ActionResult"
+import { actionFailure, actionSuccess, type ActionPromiseResult } from "../../shared/actionResult"
 import { useNavigate } from "react-router-dom"
 import { notifications } from "@mantine/notifications"
 import { currentProjectPath } from "../../contexts/projects"
 
 export default function InvitePerson() {
-  const circles = useAppSelector((state) => state.circles.rootCircles)
   const project = useAppSelector((state) => state.project)
   const navigate = useNavigate()
   const projectId = project?.id
@@ -19,18 +18,18 @@ export default function InvitePerson() {
     return null
   }
 
-  const onSubmit = async (values: InvitePersonRequest) => {
+  const onSubmit = async (values: InvitePersonRequest): Promise<ActionPromiseResult> => {
     return getApi()
       .api.invitePerson(projectId, values)
       .then((response) => {
-        const { events, person } = response.data
-        handleAppEvents(events)
+        const { invitation } = response.data
         notifications.show({
           title: "Invitation sent",
-          message: `${person.display_name} has been invited successfully.`,
+          message: `${invitation.invitee_name} has been invited successfully.`,
           color: "green",
         })
-        navigate(currentProjectPath("/people", project.slug))
+        navigate(currentProjectPath("/dashboard", project.slug))
+        return actionSuccess()
       })
       .catch((error) => {
         return actionFailure(error)
@@ -40,7 +39,7 @@ export default function InvitePerson() {
   return (
     <Stack>
       <Title>Invite person</Title>
-      <InvitePersonForm onSubmit={onSubmit} circles={circles} />
+      <InvitePersonForm onSubmit={onSubmit} />
     </Stack>
   )
 }

@@ -1,12 +1,10 @@
 import { useForm } from "@mantine/form"
-import { Button, Stack, Switch, Textarea, TextInput } from "@mantine/core"
-import type { Project, Link } from "../../../api/Api"
-import LinksInput, { linksValidator } from "../../../components/links/LinksInput/LinksInput"
-import { DisplayActionResult, DisplayFormError, useOnSubmitWithResult, type ActionPromiseResult } from "../../../components/ActionResult"
+import { Button, Stack, Textarea, TextInput } from "@mantine/core"
+import type { Project } from "../../../api/Api"
+import { DisplayActionResult, DisplayFormError, useOnSubmitWithResult, type ActionPromiseResult } from "../../../shared/actionResult"
 
 interface ProjectFormProps {
   project?: Project | null
-  noLinks?: boolean
 
   onSubmit: (values: Project) => Promise<ActionPromiseResult>
 }
@@ -14,24 +12,21 @@ interface ProjectFormProps {
 interface ProjectFormValues {
   description?: string | null
   id: number
-  links: Link[]
   name?: string | null
   slug?: string | null
-  feature_events: boolean
-  feature_peer_roles: boolean
 }
 
 function convertProjectToFormValues(input?: Project | null | undefined): ProjectFormValues {
   if (!input) {
     return {
       id: 0,
-      links: [],
-      feature_events: false,
-      feature_peer_roles: false,
     }
   } else {
     return {
-      ...input,
+      id: input.id,
+      name: input.name,
+      slug: input.slug,
+      description: input.description,
     }
   }
 }
@@ -39,10 +34,11 @@ function convertProjectToFormValues(input?: Project | null | undefined): Project
 function convertFormValuesToProject(input: ProjectFormValues): Project {
   return {
     ...input,
-  } as any
+    links: [],
+  } as unknown as Project
 }
 
-export default function ProjectForm({ project, onSubmit, noLinks }: ProjectFormProps) {
+export default function ProjectForm({ project, onSubmit }: ProjectFormProps) {
   const [actionResult, onSubmitWithResult] = useOnSubmitWithResult<Project>(onSubmit)
 
   const form = useForm<ProjectFormValues>({
@@ -55,7 +51,6 @@ export default function ProjectForm({ project, onSubmit, noLinks }: ProjectFormP
         if (!/^[a-z0-9-]+$/.test(value)) return "Slug may only include lowercase letters, numbers, and hyphens"
         return null
       },
-      links: linksValidator,
     },
   })
 
@@ -82,22 +77,6 @@ export default function ProjectForm({ project, onSubmit, noLinks }: ProjectFormP
             key="description"
             {...form.getInputProps("description")}
           />
-
-          <Switch
-            label="Enable Events"
-            key="feature_events"
-            {...form.getInputProps("feature_events", { type: "checkbox" })}
-            description="Enable the event management feature"
-          />
-
-          <Switch
-            label="Enable Peer Roles"
-            key="feature_peer_roles"
-            {...form.getInputProps("feature_peer_roles", { type: "checkbox" })}
-            description="Enable the peer roles feature"
-          />
-
-          {!noLinks && <LinksInput label="Links" placeholder="Add a link" key="links" {...form.getInputProps("links")} />}
         </Stack>
 
         <DisplayActionResult

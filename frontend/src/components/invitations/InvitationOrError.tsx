@@ -1,28 +1,28 @@
 import { type JSX, useState, useEffect } from "react"
 import { getApi } from "../../api"
-import type { CircleInvitationDetails } from "../../api/Api"
-import { type ActionResult, actionSuccess, actionFailure, DisplayActionResult } from "../ActionResult"
+import type { ProjectInvitationDetails } from "../../api/Api"
+import { DisplayActionResult, actionFailure, actionSuccess, type ActionPromiseResult } from "../../shared/actionResult"
 
 export interface InvitationOrErrorProps {
   token: string
-  children: (details: CircleInvitationDetails) => JSX.Element
+  children: (details: ProjectInvitationDetails) => JSX.Element
   onNotFound: JSX.Element
   projectSlug: string
 }
 
 export default function InvitationOrError({ token, children, onNotFound, projectSlug }: InvitationOrErrorProps) {
-  const [invitation, setInvitation] = useState<CircleInvitationDetails | null>(null)
-  const [actionResult, setActionResult] = useState<ActionResult | null>(null)
+  const [invitation, setInvitation] = useState<ProjectInvitationDetails | null>(null)
+  const [actionResult, setActionResult] = useState<ActionPromiseResult | null>(null)
 
   useEffect(() => {
     getApi()
       .api.getInvitation(projectSlug, token)
       .then((response) => {
         setInvitation(response.data)
-        setActionResult(actionSuccess() || null)
+        setActionResult(actionSuccess())
       })
       .catch((error) => {
-        setActionResult(actionFailure(error) || null)
+        setActionResult(actionFailure(error))
       })
   }, [token, projectSlug])
 

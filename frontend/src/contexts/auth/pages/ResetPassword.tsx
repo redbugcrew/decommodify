@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom"
 import { getApi } from "../../../api"
 import AuthLayout from "../components/AuthLayout"
 import type { ResetPasswordFormData } from "../components/ResetPasswordForm"
-import { actionFailure, actionSuccess, type ActionPromiseResult } from "../../../components/ActionResult"
+import { actionFailure, actionSuccess, type ActionPromiseResult } from "../../../shared/actionResult"
 import ResetPasswordForm from "../components/ResetPasswordForm"
 
 export default function ResetPassword() {

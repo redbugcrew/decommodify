@@ -23,7 +23,7 @@ COPY deployment/cargo-config.toml ./.cargo/config
 # Compile the backend
 COPY ./backend .
 RUN RUSTFLAGS=-g SQLX_OFFLINE=true cargo build --release --target $(cat /app/.platform)
-RUN cp /app/target/$(cat /app/.platform)/release/radicalise /app/radicalise
+RUN cp /app/target/$(cat /app/.platform)/release/decommodify /app/decommodify
 
 # RUNNER
 FROM ubuntu AS runner
@@ -33,10 +33,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certifi
 # vendored OpenSSL (via sqlx native-tls) must be pointed at the same bundle
 # because its default lookup path is the build-time sysroot.
 ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
-COPY --from=rustbuilder /app/radicalise /app/backend/radicalise
+COPY --from=rustbuilder /app/decommodify /app/backend/decommodify
 COPY --from=vitebuilder /app/dist /app/frontend
 ENV FRONTEND_PATH=/app/frontend
-ENV DATABASE_URL=sqlite:/app/radicalise.sqlite
+ENV DATABASE_URL=sqlite:/app/decommodify.sqlite
 EXPOSE 8200
 WORKDIR /app/backend
-CMD ["./radicalise"]
+CMD ["./decommodify"]

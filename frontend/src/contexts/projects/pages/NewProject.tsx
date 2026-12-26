@@ -1,10 +1,10 @@
 import { Container, Stack, Title, Text } from "@mantine/core"
-import { actionSuccess, actionFailure, type ActionPromiseResult } from "../../../components/ActionResult"
+import { actionFailure, actionSuccess, type ActionPromiseResult } from "../../../shared/actionResult"
 import { useContext } from "react"
 import { useUserPermissions } from "../../auth/pages/auth_hooks"
 import NewProjectForm from "../components/NewProjectForm"
 import { getApi } from "../../../api"
-import { MyProjectsContext } from "./LoadMyProjects"
+import { MyProjectsContext } from "../contexts"
 import { useNavigate } from "react-router-dom"
 import type { NewProjectData } from "../../../api/Api"
 

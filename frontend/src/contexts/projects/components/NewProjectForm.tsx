@@ -1,6 +1,6 @@
 import { useForm } from "@mantine/form"
 import { Button, Stack, TextInput } from "@mantine/core"
-import { DisplayActionResult, DisplayFormError, useOnSubmitWithResult, type ActionPromiseResult } from "../../../components/ActionResult"
+import { DisplayActionResult, DisplayFormError, useOnSubmitWithResult, type ActionPromiseResult } from "../../../shared/actionResult"
 import type { NewProjectData } from "../../../api/Api"
 
 interface NewProjectFormProps {

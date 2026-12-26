@@ -1,17 +1,8 @@
-import { createContext, useEffect, useState } from "react"
+import { useEffect, useState, useContext } from "react"
 import { Outlet, useParams } from "react-router-dom"
-import type { Project } from "../../../api/Api"
-import { useContext } from "react"
 import { getApi } from "../../../api"
 import { Container, Stack, Title, Text, AppShell } from "@mantine/core"
-import { MyProjectsContext } from "./LoadMyProjects"
-
-export interface SelectedProjectData {
-  project: Project
-  canAccess: boolean
-}
-
-export const SelectedProjectContext = createContext<SelectedProjectData | undefined>(undefined)
+import { MyProjectsContext, SelectedProjectContext, type SelectedProjectData } from "../contexts"
 
 export default function LoadSelectedProject() {
   const { myProjects } = useContext(MyProjectsContext)

@@ -6,7 +6,7 @@ import { Anchor } from "../../../../components"
 import { useState } from "react"
 import AuthLayout from "../../components/AuthLayout"
 import ForgotPasswordForm, { type ForgotPasswordFormData } from "../../components/ForgotPasswordForm/ForgotPasswordForm"
-import { actionFailure, actionSuccess, type ActionPromiseResult } from "../../../../components/ActionResult"
+import { actionFailure, actionSuccess, type ActionPromiseResult } from "../../../../shared/actionResult"
 
 type ForgotPasswordResult = "sent" | "error"
 

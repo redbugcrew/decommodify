@@ -4,7 +4,7 @@ import { capitalizeFirstLetter } from "../../utilities/string"
 import TokenOrRedirect from "../../components/invitations/TokenOrRedirect"
 import InvitationOrError from "../../components/invitations/InvitationOrError"
 import MaybeLoggedIn from "../../components/invitations/MaybeLoggedIn"
-import { actionSuccess, DisplayActionResult, type ActionPromiseResult } from "../../components/ActionResult"
+import { DisplayActionResult, actionSuccess, type ActionPromiseResult } from "../../shared/actionResult"
 import { getApi } from "../../api"
 import { useState } from "react"
 import { notifications } from "@mantine/notifications"
@@ -122,7 +122,7 @@ export default function AcceptInvitation() {
             <TokenOrRedirect redirectTo="/">
               {(token) => (
                 <InvitationOrError token={token} onNotFound={<InvitationNotFound />} projectSlug={selectedProject.project.slug}>
-                  {({ project, circle }) => (
+                  {({ project }) => (
                     <MaybeLoggedIn>
                       {(loggedIn, handleAuthFailure) => (
                         <Stack gap="md">
@@ -141,7 +141,7 @@ export default function AcceptInvitation() {
 
                           <Text>
                             <strong>{capitalizeFirstLetter(project.name ?? "This unnamed project")}</strong> would like to invite you to
-                            join their project, and engage in the circle called <strong>{circle.name}</strong>.
+                            join their project.
                           </Text>
 
                           {loggedIn ? (

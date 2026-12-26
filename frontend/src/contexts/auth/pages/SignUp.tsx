@@ -2,7 +2,7 @@ import { useLocation, useNavigate, useSearchParams } from "react-router-dom"
 import { useUserPermissions } from "./auth_hooks"
 import { notifications } from "@mantine/notifications"
 import { getApi } from "../../../api"
-import { actionFailure, actionSuccess, type ActionPromiseResult } from "../../../components/ActionResult"
+import { actionFailure, actionSuccess, type ActionPromiseResult } from "../../../shared/actionResult"
 import AuthLayout from "../components/AuthLayout"
 import LoginForm from "../components/LoginForm"
 import { Stack, Text } from "@mantine/core"
@@ -57,10 +57,10 @@ export default function SignUp() {
           <Stack mt="md">
             <Text>
               <Text span fw="bold">
-                Radicalise
+                Decommodify
               </Text>{" "}
-              is an app to help your projects, groups and communities participate in active work through changing times and changing
-              capacities.
+              is an app to help your projects pool funds in order to use the "Transition to Stewardship" model developed by{" "}
+              <Anchor href="https://radhousing.org">RAD Housing</Anchor>.
             </Text>
             <Text>You are creating the first admin account for this application.</Text>
           </Stack>

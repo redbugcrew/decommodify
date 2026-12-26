@@ -36,7 +36,7 @@ export default function Header({ onToggle, opened }: HeaderProps) {
         <Group>
           <Burger opened={opened} onClick={onToggle} hiddenFrom="sm" size="sm" />
           <Anchor href="/" data-test-id="current-project-name">
-            {project ? project.name : "Radicalise!"}
+            {project ? project.name : "Decommodify"}
           </Anchor>
 
           <ProjectSwitcher value={project} canCreateNew={userPermissions?.can_create_projects} />

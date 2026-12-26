@@ -1,5 +1,6 @@
 import { Combobox, Input, InputBase, useCombobox, type InputWrapperProps } from "@mantine/core"
-import Avatar, { maxAvatarId, minAvatarId } from "./Avatar"
+import { maxAvatarId, minAvatarId } from "./avatarHelpers"
+import Avatar from "./Avatar"
 import { useUncontrolled } from "@mantine/hooks"
 
 const avatarIds = () => Array.from({ length: maxAvatarId - minAvatarId + 1 }, (_, i) => i + minAvatarId)

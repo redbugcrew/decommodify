@@ -2,7 +2,7 @@ import { Menu, ActionIcon } from "@mantine/core"
 import type { Project } from "../../../api/Api"
 import { IconChevronDown, IconPlus } from "@tabler/icons-react"
 import { Link } from "react-router-dom"
-import { MyProjectsContext } from "../pages/LoadMyProjects"
+import { MyProjectsContext } from "../contexts"
 import { useContext } from "react"
 
 interface ProjectSwitcherProps {

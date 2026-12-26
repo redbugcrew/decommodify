@@ -1,17 +1,8 @@
-import { createContext, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 import { Outlet, useNavigate, useParams } from "react-router-dom"
 import { getApi } from "../../../api"
 import type { Project } from "../../../api/Api"
-
-interface MyProjectsContextType {
-  myProjects: Project[]
-  addProject: (project: Project) => void
-}
-
-export const MyProjectsContext = createContext<MyProjectsContextType>({
-  myProjects: [],
-  addProject: () => {},
-})
+import { MyProjectsContext } from "../contexts"
 
 interface LoadMyProjectsProps {
   withRedirect?: boolean
@@ -46,7 +37,7 @@ export default function LoadMyProjects({ withRedirect }: LoadMyProjectsProps) {
         console.error("Error fetching project data:", error)
         setMyProjects(undefined)
       })
-  }, [projectSlug])
+  }, [projectSlug, navigate, withRedirect])
 
   const addProject = (project: Project) => {
     if (myProjects === undefined) return
