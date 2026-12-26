@@ -10,9 +10,9 @@ axum-login = { git = "https://github.com/maxcountryman/axum-login.git", rev = "1
 chrono = "0.4"
 cookie = { version = "0.18", features = ["signed"] }
 lazy_static = "1.5"
-password-auth = "1.0"
+password-auth = "2.0"
 reqwest = { version = "0.13", features = ["rustls"] }
-resend-rs = "0.35"
+resend-rs = "0.42"
 serde = "1.0"
 serde_json = "1.0"
 sqlx = { version = "0.9", features = [
