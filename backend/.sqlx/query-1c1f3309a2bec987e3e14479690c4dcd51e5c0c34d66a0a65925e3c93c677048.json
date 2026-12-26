@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT link_type, url, label\n         FROM links\n         WHERE owner_id = ? AND owner_type = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "link_type",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "links",
+            "name": "link_type"
+          }
+        }
+      },
+      {
+        "name": "url",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "links",
+            "name": "url"
+          }
+        }
+      },
+      {
+        "name": "label",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "links",
+            "name": "label"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "1c1f3309a2bec987e3e14479690c4dcd51e5c0c34d66a0a65925e3c93c677048"
+}
