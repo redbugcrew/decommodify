@@ -1,5 +1,5 @@
 import { Select, Stack } from "@mantine/core"
-import MultiLevelProgress from "../components/visualisation/MultiLevelProgress"
+import AnnotatedMultiLevelProgress from "../components/visualisation/AnnotatedMultiLevelProgress"
 import { useState } from "react"
 import type { LevelBudget } from "../components/visualisation/types"
 
@@ -50,7 +50,7 @@ export default function CommitmentsStep() {
   return (
     <Stack>
       <Select data={tiers.map((tier) => ({ label: tier.label, value: tier.id.toString() }))} value={tierValue} onChange={setTier} />
-      <MultiLevelProgress levelBudgets={levelBudgets} value={existingValue + yourValue} highlightValue={yourValue} h={300} w={80} />
+      <AnnotatedMultiLevelProgress levelBudgets={levelBudgets} value={existingValue + yourValue} highlightValue={yourValue} h={300} />
     </Stack>
   )
 }

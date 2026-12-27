@@ -3,20 +3,21 @@ import type { LevelBudget } from "./types"
 import LevelProgress from "./LevelProgress"
 import { assignValuesToLevels } from "./utilities"
 
-interface MultiLevelProgressProps {
+export interface MultiLevelProgressProps {
   levelBudgets: LevelBudget[]
   value: number
   highlightValue?: number
   h: number
-  w: number
 }
 
 export default function MultiLevelProgress({ levelBudgets, value, highlightValue, h, w }: MultiLevelProgressProps) {
   highlightValue = highlightValue || 0
+
+  const barWidth = 80
   const levelsWithValues = assignValuesToLevels(levelBudgets, value, highlightValue)
 
   return (
-    <Stack gap={2} style={{ borderRadius: 10, overflow: "hidden" }} w={w}>
+    <Stack gap={2} style={{ borderRadius: 10, overflow: "hidden" }} w={barWidth}>
       {levelsWithValues.reverse().map(({ item: levelBudget, value: levelValue, highlightValue: levelHighlightValue }) => {
         return (
           <LevelProgress
