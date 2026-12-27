@@ -12,31 +12,35 @@ export interface LevelBudget {
   amount: number
 }
 
-interface WithValue<T> {
+interface WithValues<T> {
   item: T
   value: number
+  highlightValue: number
 }
 
 interface MultiLevelProgressProps {
   levelBudgets: LevelBudget[]
   value: number
+  highlightValue?: number
   h: number
   w: number
 }
 
-export default function MultiLevelProgress({ levelBudgets, value, h, w }: MultiLevelProgressProps) {
+export default function MultiLevelProgress({ levelBudgets, value, highlightValue, h, w }: MultiLevelProgressProps) {
+  highlightValue = highlightValue || 0
   const totalBudget = sumLevelBudgets(levelBudgets)
-  const levelsWithValue = assignValueToLevels(levelBudgets, value)
+  const levelsWithValues = assignValuesToLevels(levelBudgets, value, highlightValue)
 
   return (
-    <Stack gap={0} style={{ borderRadius: 10, overflow: "hidden" }} w={w}>
-      {levelsWithValue.reverse().map(({ item: levelBudget, value: levelValue }) => {
+    <Stack gap={2} style={{ borderRadius: 10, overflow: "hidden" }} w={w}>
+      {levelsWithValues.reverse().map(({ item: levelBudget, value: levelValue, highlightValue: levelHighlightValue }) => {
         return (
-          <LevelProgressSection
+          <LevelProgress
             key={levelBudget.level.name}
             levelBudget={levelBudget}
             h={toFraction(levelBudget.amount, totalBudget) * h}
             value={levelValue}
+            highlightValue={levelHighlightValue}
           />
         )
       })}
@@ -44,16 +48,19 @@ export default function MultiLevelProgress({ levelBudgets, value, h, w }: MultiL
   )
 }
 
-interface LevelProgressSectionProps {
+interface LevelProgress {
   levelBudget: LevelBudget
   value: number
+  highlightValue?: number
   h: number
 }
 
-function LevelProgressSection({ levelBudget, value, h }: LevelProgressSectionProps) {
+function LevelProgress({ levelBudget, value, highlightValue, h }: LevelProgress) {
   const { level, amount } = levelBudget
-  const percentageValue = toPercentage(value, amount)
   const full = value >= amount
+
+  highlightValue = highlightValue || 0
+  const normalValue = value - highlightValue
 
   return (
     <Progress.Root
@@ -63,11 +70,25 @@ function LevelProgressSection({ levelBudget, value, h }: LevelProgressSectionPro
       h={h}
       w="100%"
       radius={0}
-      // bg={`color-mix(in srgb, var(--mantine-color-${level.color}-filled) 50%, black)`}
+      bg={`color-mix(in srgb, var(--mantine-color-${level.color}-filled) 20%, var(--mantine-color-dark-4))`}
     >
-      <Progress.Section key={level.name} value={percentageValue} color={level.color} striped={!full}>
-        <Progress.Label>{level.emoji}</Progress.Label>
-      </Progress.Section>
+      <Progress.Label style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -25%)" }}>
+        {level.emoji}
+      </Progress.Label>
+      <Progress.Section
+        key={level.name}
+        value={toPercentage(normalValue, amount)}
+        color={`var(--mantine-color-${level.color}-8)`}
+        striped={!full}
+      ></Progress.Section>
+      {highlightValue > 0 && (
+        <Progress.Section
+          key="highlight"
+          value={toPercentage(highlightValue, amount)}
+          color={`var(--mantine-color-${level.color}-5)`}
+          striped={!full}
+        ></Progress.Section>
+      )}
     </Progress.Root>
   )
 }
@@ -76,16 +97,33 @@ const toFraction = (amount: number, total: number): number => (total == 0 ? 0 : 
 const toPercentage = (amount: number, total: number): number => toFraction(amount, total) * 100.0
 const sumLevelBudgets = (levels: LevelBudget[]) => levels.reduce((sum, level) => sum + level.amount, 0)
 
-function assignValueToLevels(levels: LevelBudget[], value: number): WithValue<LevelBudget>[] {
+function assignValuesToLevels(levels: LevelBudget[], value: number, highlightValue: number): WithValues<LevelBudget>[] {
   let remainingValue = value
 
-  return levels.map((level) => {
+  const withoutHighlight = levels.map((level) => {
     const levelValue = Math.min(remainingValue, level.amount)
     remainingValue -= levelValue
 
     return {
       item: level,
       value: levelValue,
+      highlightValue: 0,
     }
   })
+
+  if (highlightValue == 0) return withoutHighlight
+
+  let remainingHighlightValue = highlightValue
+
+  const withHighlight = withoutHighlight
+    .reverse()
+    .map((level) => {
+      const levelHighlightValue = Math.min(remainingHighlightValue, level.value)
+      remainingHighlightValue -= levelHighlightValue
+
+      return { ...level, highlightValue: levelHighlightValue }
+    })
+    .reverse()
+
+  return withHighlight
 }

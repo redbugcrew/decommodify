@@ -41,7 +41,7 @@ export default function CommitmentsStep() {
   return (
     <Stack>
       <NumberInput value={value} onChange={setValue} step={100} min={0} />
-      <MultiLevelProgress levelBudgets={levelBudgets} value={existingValue + yourValue} h={300} w={80} />
+      <MultiLevelProgress levelBudgets={levelBudgets} value={existingValue + yourValue} highlightValue={yourValue} h={300} w={80} />
     </Stack>
   )
 }
