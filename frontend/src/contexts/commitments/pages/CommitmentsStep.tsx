@@ -1,9 +1,9 @@
-import { NumberInput, Stack } from "@mantine/core"
+import { NumberInput, Select, Stack } from "@mantine/core"
 import MultiLevelProgress, { type LevelBudget } from "../components/MultiLevelProgress"
 import { useState } from "react"
 
 export default function CommitmentsStep() {
-  const [value, setValue] = useState<string | number>(0)
+  const [tierValue, setTier] = useState<string | null>(null)
 
   const levelBudgets: LevelBudget[] = [
     {
@@ -13,7 +13,7 @@ export default function CommitmentsStep() {
         name: "KTLO",
         color: "yellow",
       },
-      amount: 3000,
+      amount: 50,
     },
     {
       level: {
@@ -22,7 +22,7 @@ export default function CommitmentsStep() {
         name: "Sustain",
         color: "green",
       },
-      amount: 2000,
+      amount: 200,
     },
     {
       level: {
@@ -31,16 +31,24 @@ export default function CommitmentsStep() {
         name: "Thrive",
         color: "indigo",
       },
-      amount: 4500,
+      amount: 800,
     },
   ]
 
-  const existingValue = 2000
-  const yourValue = typeof value === "string" ? Number.parseFloat(value) : value
+  const tiers = [
+    { id: 1, amount: 0, label: "Nothing" },
+    { id: 2, amount: 10, label: "Unwaged" },
+    { id: 3, amount: 50, label: "Waged" },
+    { id: 4, amount: 200, label: "Solidarity" },
+  ]
+
+  const existingValue = 20
+  const yourTier = tiers.find((tier) => tier.id.toString() == tierValue)
+  const yourValue = yourTier ? yourTier.amount : 0
 
   return (
     <Stack>
-      <NumberInput value={value} onChange={setValue} step={100} min={0} />
+      <Select data={tiers.map((tier) => ({ label: tier.label, value: tier.id.toString() }))} value={tierValue} onChange={setTier} />
       <MultiLevelProgress levelBudgets={levelBudgets} value={existingValue + yourValue} highlightValue={yourValue} h={300} w={80} />
     </Stack>
   )
