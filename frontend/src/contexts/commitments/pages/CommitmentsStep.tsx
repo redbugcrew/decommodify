@@ -1,6 +1,7 @@
-import { NumberInput, Select, Stack } from "@mantine/core"
-import MultiLevelProgress, { type LevelBudget } from "../components/MultiLevelProgress"
+import { Select, Stack } from "@mantine/core"
+import MultiLevelProgress from "../components/visualisation/MultiLevelProgress"
 import { useState } from "react"
+import type { LevelBudget } from "../components/visualisation/types"
 
 export default function CommitmentsStep() {
   const [tierValue, setTier] = useState<string | null>(null)
