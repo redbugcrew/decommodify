@@ -11,6 +11,7 @@ import { theme } from "./theme"
 
 import "@mantine/core/styles.css"
 import "@mantine/notifications/styles.css"
+import { CommitmentsWizard } from "./contexts/commitments"
 
 const router = createBrowserRouter([
   {
@@ -92,6 +93,15 @@ const router = createBrowserRouter([
                   {
                     path: "project_settings/edit",
                     element: <EditProject />,
+                  },
+                  {
+                    path: "commitments",
+                    children: [
+                      {
+                        path: "new",
+                        element: <CommitmentsWizard />,
+                      },
+                    ],
                   },
                 ],
               },

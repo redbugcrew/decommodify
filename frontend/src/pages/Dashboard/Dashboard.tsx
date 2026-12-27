@@ -1,4 +1,5 @@
 import { Container, Stack, Title } from "@mantine/core"
+import { Anchor } from "../../components"
 
 export default function Dashboard() {
   return (
@@ -6,7 +7,9 @@ export default function Dashboard() {
       <Title order={1} mb="md">
         Dashboard
       </Title>
-      <Stack gap="md">{/* Empty dashboard for now */}</Stack>
+      <Stack gap="md">
+        <Anchor href="../commitments/new">Set commitments</Anchor>
+      </Stack>
     </Container>
   )
 }
