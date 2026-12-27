@@ -15,6 +15,9 @@ export default function CommitmentsWizard() {
           <CommitmentsStep />
         </Box>
       </Stepper.Step>
+      <Stepper.Step label="Payment">
+        <Box mt="lg">Payment</Box>
+      </Stepper.Step>
     </Stepper>
   )
 }
